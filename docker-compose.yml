@@ -1,0 +1,19 @@
+services:
+  sentinel-api-gateway:
+    build: .
+    container_name: sentinel-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      MOCK_UPSTREAM: "true"
+      JWT_SECRET: "sentinel-dev-only-fictitious-key-change-in-prod"
+      RATE_LIMIT_CAPACITY: "30"
+      RATE_LIMIT_REFILL_PER_SEC: "10"
+      CACHE_TTL_MS: "15000"
+      CACHE_MAX_ENTRIES: "500"
+      CB_FAILURE_THRESHOLD: "5"
+      CB_RESET_TIMEOUT_MS: "10000"
+      CB_REQUEST_TIMEOUT_MS: "3000"
+    restart: unless-stopped
